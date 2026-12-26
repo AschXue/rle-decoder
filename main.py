@@ -12,7 +12,7 @@ driven by map() in C, finished with a single join and one write.
 import os
 import re
 
-TOKENS = re.compile(rb"[a-z][0-9]+")
+TOKENS = re.compile(rb"[a-z][0-9]+").findall
 
 
 class Expansions(dict):
@@ -23,7 +23,7 @@ class Expansions(dict):
 
 
 def decode(data):
-    return b"".join(map(Expansions().__getitem__, TOKENS.findall(data))) + b"\n"
+    return b"".join(map(Expansions().__getitem__, TOKENS(data))) + b"\n"
 
 
 def main():
